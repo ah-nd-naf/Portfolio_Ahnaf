@@ -105,6 +105,7 @@ const Hero = ({ onOpenCV }) => {
             <a href="#contact" className="btn btn-secondary" id="btn-contact">
               <FiMail /> Get In Touch
             </a>
+            <span className="hero-actions-break" aria-hidden="true" />
             <button
               type="button"
               className={`btn btn-copy-email ${copied ? 'copied' : ''}`}
