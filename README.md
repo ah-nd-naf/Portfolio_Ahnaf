@@ -15,7 +15,7 @@ A high-performance, developer-first portfolio built with **React 19**, **Vite 8*
 
 - 🖥️ **IDE-Themed UI & Design System**: A unique asymmetric layout inspired by modern code editors (VS Code / JetBrains) with custom syntax-highlighted color tokens and hardware-accelerated glassmorphism.
 - ⚡ **Interactive Command Palette & Cyber Terminal (`⌘K` / `Ctrl+K`)**: Universal spotlight search and interactive terminal shell modal with fuzzy searching, keyboard navigation (<kbd>↑</kbd> <kbd>↓</kbd> <kbd>↵</kbd>), and executable CLI commands (`help`, `projects`, `skills`, `whoami`, `neofetch`, `sudo hire`, `goto`).
-- 💼 **Enterprise Experience Showcase**: Dedicated enterprise role breakdown as a **Full-Stack Developer Intern at Periscale AI** (Aug 1, 2026 – Oct 31, 2026 · Completed), featuring detailed cards for production e-commerce platforms and server-side analytics engines.
+- 💼 **Industry Experience Showcase**: Dedicated experience timeline featuring current role as **Software Engineer at Peace Systems Limited** (Feb 2026 – Present) and completed internship as **Full-Stack Developer Intern at Periscale AI** (Aug 1, 2026 – Oct 31, 2026), with production e-commerce and server-side analytics breakdowns.
 - 🔬 **IEEE-Published Research & Citation Drawer**: Dedicated academic showcase for peer-reviewed medical AI paper (**3C-Net** in IEEE Xplore) with 1-click **BibTeX** and **APA** citation copying drawers.
 - 📄 **Interactive In-Browser CV Modal**: Full-featured resume preview modal with direct PDF download (`Ahnaf_Rasheed_CV.pdf`), pop-out tab support, and <kbd>Esc</kbd> keyboard dismissal.
 - 🎡 **Dynamic Projects Showcase & Dual View**: 11-project filterable showcase with interactive carousel slider, grid matrix view, category chips, tech stack sub-filters, and verified live demos/repositories.
@@ -52,7 +52,7 @@ A high-performance, developer-first portfolio built with **React 19**, **Vite 8*
 ### 1. Hero Section (`#hero`)
 - Professional portrait with cyber glow accents and floating tech stickers.
 - Multi-role animated terminal typing effect (`Web Developer`, `MERN & PERN STACK`, `Django REST`, `Full-Stack Builder`).
-- Quick actions: Direct navigation to GitHub, interactive terminal trigger, and **Preview / Download CV** modal button.
+- Quick actions: Direct navigation to GitHub, **Preview / Download CV** modal button, **Get In Touch**, and 1-click **Copy Email** button.
 
 ### 2. About Me (`#about`)
 - Biography detailing software engineering mindset, architectural clean code principles, and passion for scalable web platforms.
@@ -60,7 +60,9 @@ A high-performance, developer-first portfolio built with **React 19**, **Vite 8*
 - Stat highlights and direct CV inspection trigger.
 
 ### 3. Work Experience (`#experience`)
-- Highlights enterprise production engineering as **Full-Stack Developer Intern** at **Periscale AI** (August 1, 2026 – October 31, 2026 · Completed):
+- **Peace Systems Limited** (`psl.solutions`) — **Software Engineer** (February 2026 – Present · Dhaka, Bangladesh):
+  - Contributing to full-stack web development and scalable digital solutions using React, Next.js, Node.js, Python, Django REST, FastAPI, TypeScript, and PostgreSQL.
+- **Periscale AI** (`periscale.ai`) — **Full-Stack Developer Intern** (August 1, 2026 – October 31, 2026 · Completed):
   - **Periscale E-Commerce Platform**: Multi-channel storefront with 60-second catalog builder, 1-click Daraz/Shopify synchronization, AI fraud protection, and bilingual EN/BN localization.
   - **Periscale Server CAPI & Analytics Hub**: First-party server-side tracking (Meta CAPI, TikTok CAPI, GA4 Server) recovering 100% ad signals with 8.5+ EMQ score and sub-0.02s latency.
   - **Gammify Platform**: Digital gaming cards and e-commerce UI/UX component architecture.
@@ -136,6 +138,7 @@ The portfolio includes a developer-first command palette modal that can be toggl
 ### Executable Commands
 - `help` — Render interactive Command Matrix cards with click triggers.
 - `whoami` / `about` — Display developer ID badge and bio.
+- `experience` / `work` — Display dual-card work timeline (Peace Systems Limited & Periscale AI).
 - `skills` — Render categorized visual skill radar grid.
 - `projects` — Display rich project cards with live links and repository shortcuts.
 - `cv` — Launch the in-browser resume preview modal.
@@ -165,7 +168,8 @@ Portfolio/
 │   ├── mern-project.png              # Pet Rescue platform preview
 │   ├── Aesthetic-Restaurant.png      # Restaurant platform preview
 │   ├── Student-Management-System.png # Academic ERP preview
-│   ├── periscale-logo.png            # Enterprise company logo
+│   ├── peace-systems-logo.png        # Peace Systems Limited company logo
+│   ├── periscale-logo.png            # Periscale AI company logo
 │   ├── site.webmanifest              # Web application manifest
 │   ├── robots.txt                    # Search crawler configuration
 │   └── sitemap.xml                   # Search engine sitemap
@@ -174,7 +178,7 @@ Portfolio/
 │   │   ├── Navbar.jsx                # Responsive header & command palette trigger
 │   │   ├── Hero.jsx                  # Hero intro, portrait & synchronized typing
 │   │   ├── About.jsx                 # Bio & interactive Developer Object
-│   │   ├── Experience.jsx            # Periscale AI enterprise internship showcase
+│   │   ├── Experience.jsx            # Peace Systems Limited & Periscale AI experience showcase
 │   │   ├── Experience.css            # Modular styles for Experience section
 │   │   ├── Projects.jsx              # 11-project carousel slider & grid matrix
 │   │   ├── Projects.css              # Modular styles for Projects section
