@@ -69,7 +69,6 @@ const EXPERIENCES = [
     summary: 'Software Engineer contributing to full-stack web development and scalable digital solutions. Building with modern web technologies including React, Next.js, Django REST, FastAPI, Node.js, Python and PostgreSQL.',
     repositories: [],
     stack: [
-      'React',
       'Next.js',
       'Node.js',
       'Python',
