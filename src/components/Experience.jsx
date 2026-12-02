@@ -66,7 +66,7 @@ const EXPERIENCES = [
     status: 'Present',
     location: 'Dhaka, Bangladesh',
     accentColor: '#2ed573',
-    summary: 'Software Engineer contributing to full-stack web development and scalable digital solutions. Building with modern web technologies including React, Next.js, Django REST, FastAPI, Node.js, Python and PostgreSQL.',
+    summary: 'Software Engineer contributing to full-stack web development and scalable digital solutions. Building with modern web technologies including Next.js, Django REST, FastAPI, Node.js, Python and PostgreSQL.',
     repositories: [],
     stack: [
       'Next.js',
