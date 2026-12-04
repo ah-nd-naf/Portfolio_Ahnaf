@@ -143,9 +143,37 @@ const About = ({ onOpenCV }) => {
               <p>
                 My expertise spans the entire pipeline. I craft intuitive user interfaces with <span className="syn-cyan" style={{ fontWeight: 600 }}>React</span>, <span className="syn-purple" style={{ fontWeight: 600 }}>Next.js</span>, and <span className="syn-cyan" style={{ fontWeight: 600 }}>Tailwind</span>, while building rock-solid, high-performance backends using <span className="syn-green" style={{ fontWeight: 600 }}>Node.js</span>, <span className="syn-yellow" style={{ fontWeight: 600 }}>Express</span> and robust databases like <span className="syn-purple" style={{ fontWeight: 600 }}>PostgreSQL</span> and <span className="syn-green" style={{ fontWeight: 600 }}>MongoDB</span>.
               </p>
-              <p>
-                I'm driven by a singular philosophy: Great software happens when relentless engineering meets uncompromising design.
-              </p>
+              <div
+                style={{
+                  position: 'relative',
+                  padding: '1rem 1.25rem',
+                  borderRadius: '12px',
+                  background: 'linear-gradient(135deg, rgba(0, 212, 245, 0.05) 0%, rgba(199, 146, 234, 0.05) 100%)',
+                  border: '1px solid rgba(255, 255, 255, 0.07)',
+                  borderLeft: '3px solid var(--syn-cyan)',
+                  boxShadow: '0 8px 24px -12px rgba(0, 212, 245, 0.15)',
+                }}
+              >
+                <span
+                  style={{
+                    display: 'block',
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: '0.75rem',
+                    color: 'var(--syn-purple)',
+                    letterSpacing: '0.5px',
+                    marginBottom: '0.35rem',
+                    opacity: 0.9,
+                  }}
+                >
+                  // core philosophy
+                </span>
+                <p style={{ margin: 0, color: 'var(--text-main)', fontSize: '1.05rem', lineHeight: 1.7 }}>
+                  Great software happens when{' '}
+                  <span className="syn-cyan" style={{ fontWeight: 600 }}>relentless engineering</span>{' '}
+                  meets{' '}
+                  <span className="syn-purple" style={{ fontWeight: 600 }}>uncompromising design</span>.
+                </p>
+              </div>
             </div>
 
             <div style={{ marginTop: '2.5rem', display: 'flex', gap: '1.25rem', flexWrap: 'wrap', alignItems: 'center' }}>
