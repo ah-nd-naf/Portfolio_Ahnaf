@@ -284,6 +284,34 @@ const About = ({ onOpenCV }) => {
           </motion.div>
 
         </div>
+
+        {/* Quick Highlights / Metrics Strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="about-highlights-grid"
+        >
+          {[
+            { value: 'Software Engineer', label: '@ Peace Systems Ltd', color: '#2ed573' },
+            { value: '11+', label: 'Full-Stack Projects', color: 'var(--syn-cyan)' },
+            { value: 'IEEE', label: 'Published Researcher', color: 'var(--syn-purple)' },
+            { value: 'B.Sc. CSE', label: 'BRAC University', color: 'var(--syn-yellow)' },
+          ].map((item, idx) => (
+            <div
+              key={idx}
+              className="about-highlight-card"
+              style={{ borderColor: `color-mix(in srgb, ${item.color} 22%, transparent)` }}
+            >
+              <span className="about-highlight-val" style={{ color: item.color }}>
+                {item.value}
+              </span>
+              <span className="about-highlight-label">{item.label}</span>
+            </div>
+          ))}
+        </motion.div>
+
       </div>
     </section>
   );
