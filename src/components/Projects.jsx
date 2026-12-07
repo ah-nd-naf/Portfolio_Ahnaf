@@ -184,6 +184,15 @@ export const projects = [
     github: 'https://github.com/ah-nd-naf/social-media-app',
     live: 'https://social-media-app-amber-eight-47.vercel.app',
     accent: '#00d4f5',
+    caseStudy: {
+      problem: 'Building a responsive social feed requires handling authenticated user sessions, optimistic UI updates for likes/comments, and nested comment threads cleanly.',
+      architecture: 'MERN full-stack architecture with React SPA frontend, Express/Node.js REST APIs, JWT auth middleware, and MongoDB document schemas for posts, nested comments, and user profiles.',
+      impact: [
+        'Instant post publishing, live likes, and nested comment interactions',
+        'Secure user authentication with customizable profile avatars',
+        'Clean RESTful state synchronization deployed live on Vercel'
+      ]
+    }
   },
   {
     name: 'Authentication-System',
