@@ -1195,7 +1195,7 @@ const Projects = () => {
                   <span className="cs-tech-heading">STACK USED:</span>
                   <div className="cs-tech-chips">
                     {caseStudyProject.tech.map((t) => (
-                      <span key={t} className="project-tech-chip">
+                      <span key={t} className="projects-tech-pill">
                         {PROJECT_TECH_ICONS[t]}
                         <span>{t}</span>
                       </span>
