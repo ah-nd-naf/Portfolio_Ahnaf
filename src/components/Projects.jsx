@@ -86,6 +86,15 @@ export const projects = [
     github: 'https://github.com/ah-nd-naf/AI-Resume-Analyzer',
     live: 'https://ai-resume-analyzer-onj7-five.vercel.app',
     accent: '#6366f1',
+    caseStudy: {
+      problem: 'Job seekers struggle to know why resumes fail Applicant Tracking Systems (ATS) and rarely receive actionable keyword or phrasing fixes tailored to a job description.',
+      architecture: 'Decoupled Next.js frontend communicating with a Python FastAPI service, Prisma ORM, and Groq Vision OCR for multi-format resume parsing and LLM-assisted scoring.',
+      impact: [
+        'Real-time ATS match score & missing keyword gap analysis',
+        'AI-powered bullet point rewrites with downloadable PDF audit reports',
+        'High-accuracy text extraction from scanned/complex resume layouts via Groq Vision OCR'
+      ]
+    }
   },
   {
     name: 'Periscale-Ecommerce',
@@ -97,6 +106,15 @@ export const projects = [
     live: '#',
     accent: '#ff4d00',
     isCommercial: true,
+    caseStudy: {
+      problem: 'Social-commerce merchants spend hours manually configuring storefronts, syncing inventory across marketplaces, and filtering fraudulent COD orders.',
+      architecture: 'Multi-tenant Next.js & TypeScript storefront engine backed by PostgreSQL relational schemas and unified REST sync pipelines for Daraz, Shopify, Facebook, and Instagram.',
+      impact: [
+        '60-second instant product catalog generation with bilingual EN/BN localization',
+        '1-click cross-channel inventory & order synchronization',
+        'Built-in AI fraud risk scoring to flag high-risk COD orders before dispatch'
+      ]
+    }
   },
   {
     name: 'Periscale-Analytics',
@@ -108,6 +126,15 @@ export const projects = [
     live: '#',
     accent: '#06b6d4',
     isCommercial: true,
+    caseStudy: {
+      problem: 'Browser-side tracking pixels lose significant conversion events due to iOS 14+ ATT restrictions and ad blockers, degrading ad attribution and ROAS.',
+      architecture: 'First-party Server-Side Conversions API (CAPI) relay in Next.js & TypeScript with PostgreSQL event persistence, dispatching deduplicated payloads to Meta CAPI, TikTok CAPI, and GA4 Server.',
+      impact: [
+        'Recovers 100% of ad conversion signals with 8.5+ Meta Event Match Quality (EMQ)',
+        'Sub-20ms (0.018s) real-time signal telemetry stream & interactive payload injector',
+        'Integrated behavioral heatmaps and session replay diagnostics'
+      ]
+    }
   },
   {
     name: '3C-Net-Research',
@@ -119,6 +146,15 @@ export const projects = [
     live: 'https://ieeexplore.ieee.org/document/11504298',
     isPaper: true,
     accent: '#00d4f5',
+    caseStudy: {
+      problem: 'Manual cervical Pap smear cytology screening is labor-intensive and prone to inter-observer variability, while heavy CNNs are costly to deploy in clinical settings.',
+      architecture: 'Custom lightweight Convolutional Neural Network (3C-Net) trained on Liquid-Based Cytology (LBC) Pap smear datasets for 3-class classification (Normal, Precancerous, Cancerous).',
+      impact: [
+        'Peer-reviewed and published in IEEE Xplore (BECITHCON 2025)',
+        'Lightweight architecture designed for fast inference without sacrificing diagnostic accuracy',
+        'Reproducible medical AI pipeline for automated early-stage screening assistance'
+      ]
+    }
   },
   {
     name: 'Aurae-Ecommerce',
@@ -129,6 +165,15 @@ export const projects = [
     github: 'https://github.com/ah-nd-naf/Aurae-Ecommerce',
     live: 'https://aurae-ecommerce.vercel.app',
     accent: '#f0a500',
+    caseStudy: {
+      problem: 'Full-stack e-commerce builds often lack verified-buyer review integrity, localized payment gateways, and cohesive role-based inventory controls.',
+      architecture: 'React + Vite + Tailwind storefront paired with Node.js/Express REST APIs, Prisma ORM, PostgreSQL, OTP-verified JWT auth, and SSLCommerz payment gateway.',
+      impact: [
+        'End-to-end checkout flow with live SSLCommerz sandbox/payment integration',
+        'OTP-based JWT authentication and verified-purchaser-only review gating',
+        'Full admin inventory management panel with real-time stock updates'
+      ]
+    }
   },
   {
     name: 'social-media-app',
@@ -233,6 +278,7 @@ const Projects = () => {
   const [direction, setDirection] = useState(1);
   const [isHovered, setIsHovered] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [caseStudyProject, setCaseStudyProject] = useState(null);
   const intervalRef = useRef(null);
   const progressRef = useRef(null);
   const startTimeRef = useRef(null);
@@ -314,9 +360,24 @@ const Projects = () => {
     goTo((currentIndex - 1 + filteredProjects.length) % filteredProjects.length, -1);
   };
 
+  // Close Case Study modal on Escape & lock scroll
+  useEffect(() => {
+    if (!caseStudyProject) return;
+    const handleKey = (e) => {
+      if (e.key === 'Escape') setCaseStudyProject(null);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKey);
+    };
+  }, [caseStudyProject]);
+
   // Auto-slide timer for Carousel mode
   useEffect(() => {
-    if (viewMode !== 'carousel' || isHovered || filteredProjects.length <= 1) return;
+    if (viewMode !== 'carousel' || isHovered || caseStudyProject || filteredProjects.length <= 1) return;
     startTimeRef.current = Date.now();
 
     intervalRef.current = setInterval(() => {
@@ -327,11 +388,11 @@ const Projects = () => {
     }, SLIDE_DURATION);
 
     return () => clearInterval(intervalRef.current);
-  }, [viewMode, isHovered, currentIndex, filteredProjects.length]);
+  }, [viewMode, isHovered, caseStudyProject, currentIndex, filteredProjects.length]);
 
   // Progress bar animation
   useEffect(() => {
-    if (viewMode !== 'carousel' || isHovered || filteredProjects.length <= 1) return;
+    if (viewMode !== 'carousel' || isHovered || caseStudyProject || filteredProjects.length <= 1) return;
     startTimeRef.current = Date.now();
 
     progressRef.current = setInterval(() => {
@@ -340,7 +401,7 @@ const Projects = () => {
     }, 30);
 
     return () => clearInterval(progressRef.current);
-  }, [viewMode, isHovered, currentIndex, filteredProjects.length]);
+  }, [viewMode, isHovered, caseStudyProject, currentIndex, filteredProjects.length]);
 
   // Keep index within bounds if filtered list shrinks
   useEffect(() => {
@@ -758,6 +819,16 @@ const Projects = () => {
                           )}
                         </>
                       )}
+                      {activeProject.caseStudy && (
+                        <button
+                          type="button"
+                          className="projects-btn projects-btn-case-study"
+                          onClick={() => setCaseStudyProject(activeProject)}
+                          title="View Architecture & Case Study"
+                        >
+                          <FiCpu size={15} /> Case Study
+                        </button>
+                      )}
                     </div>
                   </div>
                 </motion.div>
@@ -1009,6 +1080,16 @@ const Projects = () => {
                           )}
                           </>
                         )}
+                        {proj.caseStudy && (
+                          <button
+                            type="button"
+                            className="projects-btn projects-btn-case-study"
+                            onClick={() => setCaseStudyProject(proj)}
+                            title="View Architecture & Case Study"
+                          >
+                            <FiCpu size={14} /> Case Study
+                          </button>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -1020,6 +1101,150 @@ const Projects = () => {
 
       </div>
 
+      {/* Case Study / Architecture Modal */}
+      <AnimatePresence>
+        {caseStudyProject && caseStudyProject.caseStudy && (
+          <motion.div
+            className="cs-modal-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setCaseStudyProject(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cs-modal-title"
+          >
+            <motion.div
+              className="cs-modal-window"
+              initial={{ opacity: 0, scale: 0.94, y: 18 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 18 }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              style={{ '--cs-accent': caseStudyProject.accent || 'var(--syn-cyan)' }}
+            >
+              {/* IDE Window Header */}
+              <div className="cs-modal-header">
+                <div className="cs-modal-dots">
+                  <span className="cs-dot cs-dot-red" />
+                  <span className="cs-dot cs-dot-yellow" />
+                  <span className="cs-dot cs-dot-green" />
+                </div>
+                <span className="cs-modal-filename">
+                  {caseStudyProject.name.toLowerCase()}-architecture.md
+                </span>
+                <button
+                  type="button"
+                  className="cs-modal-close"
+                  onClick={() => setCaseStudyProject(null)}
+                  aria-label="Close case study"
+                >
+                  <FiX size={18} />
+                </button>
+              </div>
+
+              {/* Scrollable Content */}
+              <div className="cs-modal-body">
+                <div className="cs-modal-title-row">
+                  <span
+                    className="cs-modal-badge"
+                    style={{
+                      color: caseStudyProject.accent,
+                      borderColor: `${caseStudyProject.accent}45`,
+                      background: `${caseStudyProject.accent}15`,
+                    }}
+                  >
+                    CASE STUDY // ARCHITECTURE
+                  </span>
+                  <h3 id="cs-modal-title" className="cs-modal-title">
+                    {caseStudyProject.label}
+                  </h3>
+                </div>
+
+                {/* 3 Architectural Sections */}
+                <div className="cs-sections">
+                  <div className="cs-section-card">
+                    <span className="cs-section-tag" style={{ color: 'var(--syn-pink)' }}>
+                      01 // PROBLEM
+                    </span>
+                    <p className="cs-section-text">{caseStudyProject.caseStudy.problem}</p>
+                  </div>
+
+                  <div className="cs-section-card">
+                    <span className="cs-section-tag" style={{ color: 'var(--syn-cyan)' }}>
+                      02 // ARCHITECTURE &amp; SOLUTION
+                    </span>
+                    <p className="cs-section-text">{caseStudyProject.caseStudy.architecture}</p>
+                  </div>
+
+                  <div className="cs-section-card">
+                    <span className="cs-section-tag" style={{ color: 'var(--syn-green)' }}>
+                      03 // KEY IMPACT
+                    </span>
+                    <ul className="cs-impact-list">
+                      {caseStudyProject.caseStudy.impact.map((point, idx) => (
+                        <li key={idx}>{point}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                {/* Tech Stack */}
+                <div className="cs-tech-wrap">
+                  <span className="cs-tech-heading">STACK USED:</span>
+                  <div className="cs-tech-chips">
+                    {caseStudyProject.tech.map((t) => (
+                      <span key={t} className="project-tech-chip">
+                        {PROJECT_TECH_ICONS[t]}
+                        <span>{t}</span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Footer Actions */}
+                <div className="cs-modal-footer">
+                  {caseStudyProject.github !== '#' && (
+                    <a
+                      href={caseStudyProject.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="projects-btn projects-btn-outline"
+                    >
+                      <FaGithub size={15} /> Source Code
+                    </a>
+                  )}
+                  {caseStudyProject.live !== '#' && (
+                    <a
+                      href={caseStudyProject.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="projects-btn projects-btn-solid"
+                    >
+                      <FiExternalLink size={15} /> {caseStudyProject.isPaper ? 'Read on IEEE Xplore' : 'Live Demo'}
+                    </a>
+                  )}
+                  {caseStudyProject.isCommercial && (
+                    <a
+                      href="#experience"
+                      className="projects-btn projects-btn-solid"
+                      style={{ background: caseStudyProject.accent, color: '#fff' }}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setCaseStudyProject(null);
+                        document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' });
+                      }}
+                    >
+                      <FiLayers size={15} /> View Internship Role
+                    </a>
+                  )}
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
       
     </section>
   );
