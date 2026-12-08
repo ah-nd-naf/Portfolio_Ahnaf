@@ -118,7 +118,8 @@ const Hero = ({ onOpenCV }) => {
                 {copied ? <FiCheck className="copy-icon check" /> : <FiCopy className="copy-icon" />}
                 <span className="hero-copy-mobile-text">{copied ? 'Email Copied!' : 'Copy Email'}</span>
                 <span className="hero-copy-desktop-text">
-                  {copied ? 'Copied to clipboard!' : 'ahnaf.rasheed.zaki@gmail.com'}
+                  <span className="hero-copy-email-addr">ahnaf.rasheed.zaki@gmail.com</span>
+                  <span className="hero-copy-pill">{copied ? 'Copied ✓' : 'Copy'}</span>
                 </span>
               </button>
             </div>
