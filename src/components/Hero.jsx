@@ -102,21 +102,26 @@ const Hero = ({ onOpenCV }) => {
             >
               <FiFileText /> View / Download CV
             </button>
-            <a href="#contact" className="btn btn-secondary" id="btn-contact">
-              <FiMail /> Get In Touch
-            </a>
-            <span className="hero-actions-break" aria-hidden="true" />
-            <button
-              type="button"
-              className={`btn btn-copy-email ${copied ? 'copied' : ''}`}
-              id="btn-copy-email"
-              onClick={handleCopyEmail}
-              title="Copy ahnaf.rasheed.zaki@gmail.com to clipboard"
-              aria-label="Copy email address to clipboard"
-            >
-              {copied ? <FiCheck className="copy-icon check" /> : <FiCopy className="copy-icon" />}
-              <span>{copied ? 'Email Copied!' : 'Copy Email'}</span>
-            </button>
+            <div className="hero-command-bar">
+              <a href="#contact" className="btn btn-secondary" id="btn-contact">
+                <FiMail /> Get In Touch
+              </a>
+              <span className="hero-cmd-divider" aria-hidden="true" />
+              <button
+                type="button"
+                className={`btn btn-copy-email ${copied ? 'copied' : ''}`}
+                id="btn-copy-email"
+                onClick={handleCopyEmail}
+                title="Copy ahnaf.rasheed.zaki@gmail.com to clipboard"
+                aria-label="Copy email address to clipboard"
+              >
+                {copied ? <FiCheck className="copy-icon check" /> : <FiCopy className="copy-icon" />}
+                <span className="hero-copy-mobile-text">{copied ? 'Email Copied!' : 'Copy Email'}</span>
+                <span className="hero-copy-desktop-text">
+                  {copied ? 'Copied to clipboard!' : 'ahnaf.rasheed.zaki@gmail.com'}
+                </span>
+              </button>
+            </div>
           </motion.div>
         </div>
 
