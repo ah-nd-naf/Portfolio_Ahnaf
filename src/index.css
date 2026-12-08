@@ -918,10 +918,18 @@ section {
 }
 
 @media (min-width: 769px) {
+  .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+    max-width: 460px;
+  }
+  .hero-actions .btn {
+    justify-content: center;
+    white-space: nowrap;
+  }
   .hero-actions-break {
-    display: block;
-    flex-basis: 100%;
-    height: 0;
+    display: none;
   }
 }
 
