@@ -945,69 +945,95 @@ section {
   .hero-actions #btn-github,
   .hero-actions #btn-cv {
     justify-content: center;
-    padding: 0.72rem 1.35rem;
-    border-radius: 10px;
+    padding: 0.78rem 1.4rem;
+    border-radius: 12px;
     white-space: nowrap;
-    background: rgba(22, 27, 34, 0.72);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.7);
-    transition: box-shadow 0.28s ease, border-color 0.28s ease, color 0.28s ease, background 0.28s ease;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(155deg, rgba(26, 33, 44, 0.82) 0%, rgba(13, 17, 23, 0.9) 100%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    transition: box-shadow 0.3s ease, border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
+  }
+  .hero-actions #btn-github::after,
+  .hero-actions #btn-cv::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.55s ease;
+    pointer-events: none;
+  }
+  .hero-actions #btn-github:hover::after,
+  .hero-actions #btn-cv:hover::after {
+    left: 140%;
   }
   .hero-actions #btn-github {
-    border: 1px solid rgba(0, 212, 245, 0.35);
+    border: 1px solid rgba(0, 212, 245, 0.42);
     color: var(--syn-cyan);
     animation: heroGentleFloat 4.8s ease-in-out infinite;
+    box-shadow: 0 14px 32px -10px rgba(0, 212, 245, 0.22), inset 0 1px 0 rgba(0, 212, 245, 0.2);
   }
   .hero-actions #btn-github:hover {
     animation-play-state: paused;
-    background: rgba(0, 212, 245, 0.1);
+    background: linear-gradient(155deg, rgba(0, 212, 245, 0.14) 0%, rgba(16, 24, 36, 0.92) 100%);
     border-color: var(--syn-cyan);
-    box-shadow: 0 14px 30px -8px rgba(0, 212, 245, 0.25);
+    box-shadow: 0 18px 36px -8px rgba(0, 212, 245, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   }
   .hero-actions #btn-cv {
-    border: 1px solid rgba(199, 146, 234, 0.35);
+    border: 1px solid rgba(199, 146, 234, 0.4);
     color: var(--text-main);
     animation: heroGentleFloat 4.8s ease-in-out 0.9s infinite;
+    box-shadow: 0 14px 32px -10px rgba(199, 146, 234, 0.18), inset 0 1px 0 rgba(199, 146, 234, 0.18);
   }
   .hero-actions #btn-cv:hover {
     animation-play-state: paused;
-    background: rgba(199, 146, 234, 0.1);
+    background: linear-gradient(155deg, rgba(199, 146, 234, 0.14) 0%, rgba(18, 22, 32, 0.92) 100%);
     border-color: var(--syn-purple);
-    box-shadow: 0 14px 30px -8px rgba(199, 146, 234, 0.25);
+    color: #fff;
+    box-shadow: 0 18px 36px -8px rgba(199, 146, 234, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   }
   .hero-command-bar {
     grid-column: 1 / -1;
     display: flex;
     align-items: center;
-    gap: 0.45rem;
-    padding: 0.38rem;
-    border-radius: 10px;
-    background: rgba(22, 27, 34, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.75);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    gap: 0.5rem;
+    padding: 0.42rem;
+    border-radius: 12px;
+    background: linear-gradient(155deg, rgba(26, 33, 44, 0.8) 0%, rgba(13, 17, 23, 0.9) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    box-shadow: 0 16px 38px -10px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     animation: heroGentleFloat 5.4s ease-in-out 1.6s infinite;
-    transition: box-shadow 0.28s ease, border-color 0.28s ease;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
   }
   .hero-command-bar:hover {
     animation-play-state: paused;
-    border-color: rgba(255, 255, 255, 0.2);
-    box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.85);
+    border-color: rgba(0, 212, 245, 0.28);
+    box-shadow: 0 20px 44px -10px rgba(0, 0, 0, 0.9), 0 0 24px rgba(0, 212, 245, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.18);
   }
   .hero-command-bar #btn-contact {
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    background: rgba(255, 255, 255, 0.04);
-    padding: 0.5rem 0.95rem;
-    border-radius: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.54rem 1rem;
+    border-radius: 8px;
     color: var(--text-main);
+    font-weight: 600;
     white-space: nowrap;
     flex-shrink: 0;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
   .hero-command-bar #btn-contact:hover {
-    background: rgba(0, 212, 245, 0.1);
-    border-color: rgba(0, 212, 245, 0.35);
+    background: rgba(0, 212, 245, 0.12);
+    border-color: rgba(0, 212, 245, 0.4);
     color: var(--syn-cyan);
     transform: none;
   }
