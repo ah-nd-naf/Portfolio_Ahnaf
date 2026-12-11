@@ -1007,56 +1007,81 @@ section {
     gap: 0.5rem;
     padding: 0.42rem;
     border-radius: 12px;
-    background: linear-gradient(155deg, rgba(26, 33, 44, 0.8) 0%, rgba(13, 17, 23, 0.9) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    box-shadow: 0 16px 38px -10px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(22, 30, 42, 0.85) 0%, rgba(13, 17, 23, 0.92) 60%, rgba(26, 22, 38, 0.85) 100%);
+    border: 1px solid rgba(0, 212, 245, 0.28);
+    box-shadow: 0 16px 38px -10px rgba(0, 0, 0, 0.85), 0 0 22px rgba(0, 212, 245, 0.08), inset 0 1px 0 rgba(0, 212, 245, 0.16);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     animation: heroGentleFloat 5.4s ease-in-out 1.6s infinite;
     transition: box-shadow 0.3s ease, border-color 0.3s ease;
   }
+  .hero-command-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 212, 245, 0.08), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.65s ease;
+    pointer-events: none;
+  }
+  .hero-command-bar:hover::after {
+    left: 140%;
+  }
   .hero-command-bar:hover {
     animation-play-state: paused;
-    border-color: rgba(0, 212, 245, 0.28);
-    box-shadow: 0 20px 44px -10px rgba(0, 0, 0, 0.9), 0 0 24px rgba(0, 212, 245, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    border-color: rgba(0, 212, 245, 0.5);
+    box-shadow: 0 20px 44px -10px rgba(0, 0, 0, 0.9), 0 0 28px rgba(0, 212, 245, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.2);
   }
   .hero-command-bar #btn-contact {
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(0, 212, 245, 0.26);
+    background: rgba(0, 212, 245, 0.08);
     padding: 0.54rem 1rem;
     border-radius: 8px;
     color: var(--text-main);
     font-weight: 600;
     white-space: nowrap;
     flex-shrink: 0;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 1px 0 rgba(0, 212, 245, 0.15);
+  }
+  .hero-command-bar #btn-contact svg {
+    color: var(--syn-cyan);
   }
   .hero-command-bar #btn-contact:hover {
-    background: rgba(0, 212, 245, 0.12);
-    border-color: rgba(0, 212, 245, 0.4);
-    color: var(--syn-cyan);
+    background: rgba(0, 212, 245, 0.16);
+    border-color: var(--syn-cyan);
+    color: #fff;
+    box-shadow: 0 0 16px rgba(0, 212, 245, 0.25);
     transform: none;
   }
   .hero-cmd-divider {
     display: block;
     width: 1px;
-    height: 20px;
-    background: rgba(255, 255, 255, 0.12);
+    height: 22px;
+    background: linear-gradient(180deg, transparent, rgba(0, 212, 245, 0.35), transparent);
     flex-shrink: 0;
   }
   .hero-command-bar #btn-copy-email {
     flex: 1;
     border: none;
     background: transparent;
-    padding: 0.45rem 0.65rem;
-    border-radius: 7px;
+    padding: 0.45rem 0.5rem 0.45rem 0.65rem;
+    border-radius: 8px;
     justify-content: flex-start;
-    color: var(--text-muted);
+    color: rgba(230, 237, 243, 0.84);
     min-width: 0;
+  }
+  .hero-command-bar #btn-copy-email .copy-icon {
+    color: var(--syn-purple);
+    flex-shrink: 0;
   }
   .hero-command-bar #btn-copy-email:hover {
     background: rgba(255, 255, 255, 0.04);
-    color: var(--text-main);
+    color: #fff;
     box-shadow: none;
     transform: none;
   }
@@ -1080,21 +1105,22 @@ section {
   .hero-copy-pill {
     font-size: 0.68rem;
     font-weight: 600;
-    padding: 0.2rem 0.55rem;
-    border-radius: 5px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: var(--text-muted);
+    padding: 0.22rem 0.6rem;
+    border-radius: 6px;
+    background: rgba(199, 146, 234, 0.12);
+    border: 1px solid rgba(199, 146, 234, 0.32);
+    color: var(--syn-purple);
     flex-shrink: 0;
     transition: all 0.2s ease;
   }
   .hero-command-bar #btn-copy-email:hover .hero-copy-pill {
+    background: rgba(0, 212, 245, 0.14);
     color: var(--syn-cyan);
-    border-color: rgba(0, 212, 245, 0.3);
+    border-color: rgba(0, 212, 245, 0.4);
   }
   .hero-command-bar #btn-copy-email.copied .hero-copy-pill {
-    background: rgba(46, 213, 115, 0.14);
-    border-color: rgba(46, 213, 115, 0.4);
+    background: rgba(46, 213, 115, 0.16);
+    border-color: rgba(46, 213, 115, 0.45);
     color: #2ed573;
   }
 }
