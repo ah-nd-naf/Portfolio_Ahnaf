@@ -103,10 +103,14 @@ const Hero = ({ onOpenCV }) => {
               <FiFileText /> View / Download CV
             </button>
             <div className="hero-command-bar">
+              <span className="hero-cli-prompt" aria-hidden="true">
+                <span className="cli-chevron">&gt;_</span>
+                <span className="cli-dollar">$</span>
+                <span className="cli-cmd">mailto</span>
+              </span>
               <a href="#contact" className="btn btn-secondary" id="btn-contact">
                 <FiMail /> Get In Touch
               </a>
-              <span className="hero-cmd-divider" aria-hidden="true" />
               <button
                 type="button"
                 className={`btn btn-copy-email ${copied ? 'copied' : ''}`}
