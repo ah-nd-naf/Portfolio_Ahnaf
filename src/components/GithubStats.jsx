@@ -385,7 +385,7 @@ const GithubStats = () => {
           <div className="gh-heatmap-card">
             <div className="gh-lang-header">
               <div className="gh-lang-title-row">
-                <FiActivity size={14} color="var(--syn-green)" />
+                <FiActivity size={14} color="#ff7b37" />
                 <h4 className="gh-lang-title">Contribution Graph ({totalContributions} in last year)</h4>
               </div>
               <span className="gh-lang-meta">
