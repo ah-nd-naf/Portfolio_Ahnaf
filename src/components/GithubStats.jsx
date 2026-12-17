@@ -70,23 +70,63 @@ const LANGUAGE_STATS = [
   { name: 'HTML / CSS', percent: 10, color: '#c792ea', icon: SiHtml5 }
 ];
 
+const buildFallbackContributions = () => {
+  const days = [];
+  const today = new Date();
+  for (let i = 364; i >= 0; i--) {
+    const d = new Date(today);
+    d.setDate(today.getDate() - i);
+    const seed = (i * 37 + 13) % 11;
+    const level = seed > 8 ? 3 : seed > 6 ? 2 : seed > 3 ? 1 : 0;
+    days.push({
+      date: d.toISOString().slice(0, 10),
+      count: level * 2,
+      level
+    });
+  }
+  return days;
+};
+
+const groupIntoWeeks = (days) => {
+  if (!days || days.length === 0) return [];
+  const weeks = [];
+  let currentWeek = new Array(7).fill(null);
+
+  days.forEach((day) => {
+    const dow = new Date(`${day.date}T00:00:00`).getDay();
+    currentWeek[dow] = day;
+    if (dow === 6) {
+      weeks.push(currentWeek);
+      currentWeek = new Array(7).fill(null);
+    }
+  });
+
+  if (currentWeek.some(Boolean)) {
+    weeks.push(currentWeek);
+  }
+  return weeks;
+};
+
 const GithubStats = () => {
   const [repos, setRepos] = useState(STATIC_REPOS);
   const [repoCount, setRepoCount] = useState(15);
   const [totalContributions, setTotalContributions] = useState(473);
+  const [contributions, setContributions] = useState(() => buildFallbackContributions());
+  const [hoveredDay, setHoveredDay] = useState(null);
   const [isLive, setIsLive] = useState(false);
 
   useEffect(() => {
     const fetchGitHubData = async () => {
       try {
         // Check sessionStorage cache first to avoid redundant API hits
-        const cached = sessionStorage.getItem('github_telemetry_ahnaf_opt1');
+        const cached = sessionStorage.getItem('github_telemetry_ahnaf_opt2');
         if (cached) {
           const parsed = JSON.parse(cached);
-          if (parsed.repos) {
+          if (parsed.repos && parsed.contributions) {
             setRepos(parsed.repos);
             setRepoCount(parsed.repoCount || 15);
             setTotalContributions(parsed.totalContributions || 473);
+            setContributions(parsed.contributions);
             setIsLive(true);
             return;
           }
@@ -101,6 +141,7 @@ const GithubStats = () => {
         let currentRepos = STATIC_REPOS;
         let currentRepoCount = 15;
         let currentTotal = 473;
+        let currentContribs = contributions;
 
         if (userRes.ok) {
           const userData = await userRes.json();
@@ -142,13 +183,18 @@ const GithubStats = () => {
             currentTotal = contribData.total[totalKey];
             setTotalContributions(currentTotal);
           }
+          if (Array.isArray(contribData.contributions) && contribData.contributions.length > 0) {
+            currentContribs = contribData.contributions;
+            setContributions(currentContribs);
+          }
         }
 
         setIsLive(true);
-        sessionStorage.setItem('github_telemetry_ahnaf_opt1', JSON.stringify({
+        sessionStorage.setItem('github_telemetry_ahnaf_opt2', JSON.stringify({
           repos: currentRepos,
           repoCount: currentRepoCount,
-          totalContributions: currentTotal
+          totalContributions: currentTotal,
+          contributions: currentContribs
         }));
       } catch {
         // Fallback gracefully on network failure
@@ -309,6 +355,53 @@ const GithubStats = () => {
                 <span className="gh-metric-label">Commit Stream</span>
                 <span className="gh-metric-note">Continuous delivery</span>
               </div>
+            </div>
+          </div>
+
+          {/* GitHub Contribution Dot Matrix */}
+          <div className="gh-heatmap-card">
+            <div className="gh-lang-header">
+              <div className="gh-lang-title-row">
+                <FiActivity size={14} color="var(--syn-green)" />
+                <h4 className="gh-lang-title">Contribution Graph ({totalContributions} in last year)</h4>
+              </div>
+              <span className="gh-lang-meta">
+                {hoveredDay
+                  ? `${hoveredDay.count} contribution${hoveredDay.count === 1 ? '' : 's'} on ${new Date(`${hoveredDay.date}T00:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`
+                  : 'Hover dots for daily commits'}
+              </span>
+            </div>
+
+            <div className="gh-heatmap-scroll">
+              <div className="gh-heatmap-grid" role="img" aria-label="GitHub contribution heatmap">
+                {groupIntoWeeks(contributions).map((week, wIdx) => (
+                  <div key={wIdx} className="gh-heatmap-week">
+                    {week.map((day, dIdx) =>
+                      day ? (
+                        <span
+                          key={day.date}
+                          className={`gh-heatmap-dot level-${day.level}`}
+                          title={`${day.count} contributions on ${day.date}`}
+                          onMouseEnter={() => setHoveredDay(day)}
+                          onMouseLeave={() => setHoveredDay(null)}
+                        />
+                      ) : (
+                        <span key={`empty-${wIdx}-${dIdx}`} className="gh-heatmap-dot empty" />
+                      )
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="gh-heatmap-legend">
+              <span>Less</span>
+              <span className="gh-heatmap-dot level-0" />
+              <span className="gh-heatmap-dot level-1" />
+              <span className="gh-heatmap-dot level-2" />
+              <span className="gh-heatmap-dot level-3" />
+              <span className="gh-heatmap-dot level-4" />
+              <span>More</span>
             </div>
           </div>
 
