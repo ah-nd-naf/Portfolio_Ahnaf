@@ -107,6 +107,29 @@ const groupIntoWeeks = (days) => {
   return weeks;
 };
 
+const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+const getMonthLabels = (weeks) => {
+  let lastMonth = -1;
+  return weeks.map((week, idx) => {
+    const firstValid = week.find(Boolean);
+    if (!firstValid) return '';
+    const month = new Date(`${firstValid.date}T00:00:00`).getMonth();
+    if (month !== lastMonth) {
+      lastMonth = month;
+      // Avoid crowding at the very first partial column if next column starts new month
+      if (idx === 0 && weeks[1]) {
+        const nextValid = weeks[1].find(Boolean);
+        if (nextValid && new Date(`${nextValid.date}T00:00:00`).getMonth() !== month) {
+          return '';
+        }
+      }
+      return MONTH_NAMES[month];
+    }
+    return '';
+  });
+};
+
 const GithubStats = () => {
   const [repos, setRepos] = useState(STATIC_REPOS);
   const [repoCount, setRepoCount] = useState(15);
@@ -373,25 +396,64 @@ const GithubStats = () => {
             </div>
 
             <div className="gh-heatmap-scroll">
-              <div className="gh-heatmap-grid" role="img" aria-label="GitHub contribution heatmap">
-                {groupIntoWeeks(contributions).map((week, wIdx) => (
-                  <div key={wIdx} className="gh-heatmap-week">
-                    {week.map((day, dIdx) =>
-                      day ? (
-                        <span
-                          key={day.date}
-                          className={`gh-heatmap-dot level-${day.level}`}
-                          title={`${day.count} contributions on ${day.date}`}
-                          onMouseEnter={() => setHoveredDay(day)}
-                          onMouseLeave={() => setHoveredDay(null)}
-                        />
-                      ) : (
-                        <span key={`empty-${wIdx}-${dIdx}`} className="gh-heatmap-dot empty" />
-                      )
-                    )}
+              {(() => {
+                const weeks = groupIntoWeeks(contributions);
+                const monthLabels = getMonthLabels(weeks);
+                return (
+                  <div className="gh-heatmap-wrapper">
+                    {/* Month Headers */}
+                    <div
+                      className="gh-heatmap-months"
+                      style={{ gridTemplateColumns: `28px repeat(${weeks.length}, minmax(0, 1fr))` }}
+                    >
+                      <span />
+                      {monthLabels.map((label, idx) => (
+                        <span key={idx} className="gh-heatmap-month-label">
+                          {label}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Weekday Labels + Dot Matrix */}
+                    <div className="gh-heatmap-body">
+                      <div className="gh-heatmap-weekdays" aria-hidden="true">
+                        <span></span>
+                        <span>Mon</span>
+                        <span></span>
+                        <span>Wed</span>
+                        <span></span>
+                        <span>Fri</span>
+                        <span></span>
+                      </div>
+
+                      <div
+                        className="gh-heatmap-grid"
+                        style={{ gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))` }}
+                        role="img"
+                        aria-label="GitHub contribution heatmap"
+                      >
+                        {weeks.map((week, wIdx) => (
+                          <div key={wIdx} className="gh-heatmap-week">
+                            {week.map((day, dIdx) =>
+                              day ? (
+                                <span
+                                  key={day.date}
+                                  className={`gh-heatmap-dot level-${day.level}`}
+                                  title={`${day.count} contributions on ${day.date}`}
+                                  onMouseEnter={() => setHoveredDay(day)}
+                                  onMouseLeave={() => setHoveredDay(null)}
+                                />
+                              ) : (
+                                <span key={`empty-${wIdx}-${dIdx}`} className="gh-heatmap-dot empty" />
+                              )
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
                   </div>
-                ))}
-              </div>
+                );
+              })()}
             </div>
 
             <div className="gh-heatmap-legend">
