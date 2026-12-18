@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import './GithubStats.css';
 import { 
@@ -137,6 +137,13 @@ const GithubStats = () => {
   const [contributions, setContributions] = useState(() => buildFallbackContributions());
   const [hoveredDay, setHoveredDay] = useState(null);
   const [isLive, setIsLive] = useState(false);
+  const heatmapScrollRef = useRef(null);
+
+  useEffect(() => {
+    if (heatmapScrollRef.current) {
+      heatmapScrollRef.current.scrollLeft = heatmapScrollRef.current.scrollWidth;
+    }
+  }, [contributions]);
 
   useEffect(() => {
     const fetchGitHubData = async () => {
@@ -395,7 +402,7 @@ const GithubStats = () => {
               </span>
             </div>
 
-            <div className="gh-heatmap-scroll">
+            <div className="gh-heatmap-scroll" ref={heatmapScrollRef}>
               {(() => {
                 const weeks = groupIntoWeeks(contributions);
                 const monthLabels = getMonthLabels(weeks);
@@ -442,6 +449,7 @@ const GithubStats = () => {
                                   title={`${day.count} contributions on ${day.date}`}
                                   onMouseEnter={() => setHoveredDay(day)}
                                   onMouseLeave={() => setHoveredDay(null)}
+                                  onClick={() => setHoveredDay(day)}
                                 />
                               ) : (
                                 <span key={`empty-${wIdx}-${dIdx}`} className="gh-heatmap-dot empty" />
