@@ -15,11 +15,11 @@ A high-performance, developer-first portfolio built with **React 19**, **Vite 8*
 
 - 🖥️ **IDE-Themed UI & Design System**: A unique asymmetric layout inspired by modern code editors (VS Code / JetBrains) with custom syntax-highlighted color tokens and hardware-accelerated glassmorphism.
 - ⚡ **Interactive Command Palette & Cyber Terminal (`⌘K` / `Ctrl+K`)**: Universal spotlight search and interactive terminal shell modal with fuzzy searching, keyboard navigation (<kbd>↑</kbd> <kbd>↓</kbd> <kbd>↵</kbd>), and executable CLI commands (`help`, `projects`, `skills`, `whoami`, `neofetch`, `sudo hire`, `goto`).
-- 💼 **Industry Experience Showcase**: Dedicated experience timeline featuring current role as **Software Engineer at Peace Systems Limited** (Feb 2026 – Present) and completed internship as **Full-Stack Developer Intern at Periscale AI** (Aug 1, 2026 – Oct 31, 2026), with production e-commerce and server-side analytics breakdowns.
+- 💼 **Industry Experience Showcase**: Dedicated experience timeline featuring current role as **Software Engineer at Peace Systems Limited** (Nov 2026 – Present) and completed internship as **Full-Stack Developer Intern at Periscale AI** (Aug 1, 2026 – Oct 31, 2026), with production e-commerce and server-side analytics breakdowns.
 - 🔬 **IEEE-Published Research & Citation Drawer**: Dedicated academic showcase for peer-reviewed medical AI paper (**3C-Net** in IEEE Xplore) with 1-click **BibTeX** and **APA** citation copying drawers.
 - 📄 **Interactive In-Browser CV Modal**: Full-featured resume preview modal with direct PDF download (`Ahnaf_Rasheed_CV.pdf`), pop-out tab support, and <kbd>Esc</kbd> keyboard dismissal.
-- 🎡 **Dynamic Projects Showcase & Dual View**: 11-project filterable showcase with interactive carousel slider, grid matrix view, category chips, tech stack sub-filters, and verified live demos/repositories.
-- 📊 **Live GitHub Activity Telemetry**: Annual contribution matrix, real-time repository telemetry, language distribution meters, and `sessionStorage` caching to prevent rate-limiting.
+- 🎡 **Dynamic Projects Showcase, Case Studies & Dual View**: 11-project filterable showcase with interactive carousel slider, grid matrix view, category chips, tech stack sub-filters, and **Case Study / Architecture Modals** (`Problem → Architecture → Key Impact`) for flagship builds.
+- 📊 **Live GitHub Activity Telemetry & Contribution Heatmap**: Interactive 52-week GitHub contribution dot heatmap (with daily hover/tap commit tooltips), real-time repository telemetry, language distribution meters, and `sessionStorage` caching to prevent rate-limiting.
 - 🌿 **Git-Log Qualifications Timeline**: Academic roadmap rendered as an interactive Git commit graph (`git log --graph --oneline`), complete with branch curves, commit hashes, and tag badges.
 - 🎢 **Infinite Tech Marquees**: Dual-direction, seamless marquee rows displaying frontend, backend, database, and devops proficiencies.
 - 🌌 **Optimized Reactive Particle Background**: Canvas-based interactive particle network responding dynamically to cursor physics with mobile frame-throttling and zero memory leaks.
@@ -55,13 +55,13 @@ A high-performance, developer-first portfolio built with **React 19**, **Vite 8*
 - Quick actions: Direct navigation to GitHub, **Preview / Download CV** modal button, **Get In Touch**, and 1-click **Copy Email** button.
 
 ### 2. About Me (`#about`)
-- Biography detailing software engineering mindset, architectural clean code principles, and passion for scalable web platforms.
-- Interactive **Developer Object** code block styled in JavaScript syntax with animated line-by-line typing.
-- Stat highlights and direct CV inspection trigger.
+- Biography detailing full-stack software engineering across frontend, backend, and databases, paired with an IDE-styled `// core philosophy` callout card.
+- Interactive **Developer Object** code block (`developer.config.js`) styled in JavaScript syntax with animated line-by-line typing.
+- 4-card **Quick Highlights Strip** (`Software Engineer @ Peace Systems Ltd`, `11+ Full-Stack Projects`, `IEEE Published Researcher`, `B.Sc. CSE @ BRAC University`) and direct CV inspection trigger.
 
 ### 3. Work Experience (`#experience`)
-- **Peace Systems Limited** (`psl.solutions`) — **Software Engineer** (February 2026 – Present · Dhaka, Bangladesh):
-  - Contributing to full-stack web development and scalable digital solutions using React, Next.js, Node.js, Python, Django REST, FastAPI, TypeScript, and PostgreSQL.
+- **Peace Systems Limited** (`psl.solutions`) — **Software Engineer** (November 2026 – Present · Dhaka, Bangladesh):
+  - Contributing to full-stack web development and scalable digital solutions using Next.js, Django REST, FastAPI, Node.js, Python, TypeScript, and PostgreSQL.
 - **Periscale AI** (`periscale.ai`) — **Full-Stack Developer Intern** (August 1, 2026 – October 31, 2026 · Completed):
   - **Periscale E-Commerce Platform**: Multi-channel storefront with 60-second catalog builder, 1-click Daraz/Shopify synchronization, AI fraud protection, and bilingual EN/BN localization.
   - **Periscale Server CAPI & Analytics Hub**: First-party server-side tracking (Meta CAPI, TikTok CAPI, GA4 Server) recovering 100% ad signals with 8.5+ EMQ score and sub-0.02s latency.
@@ -69,7 +69,7 @@ A high-performance, developer-first portfolio built with **React 19**, **Vite 8*
   - **Client Enterprise Solutions**: Relational PostgreSQL schemas, secure REST routing, and custom frontend views.
 
 ### 4. Featured Projects Showcase (`#projects`)
-- Interactive carousel slider and categorized grid view featuring **11 production & full-stack applications**:
+- Interactive carousel slider, categorized grid view, and **Case Study / Architecture Modals** (`Problem`, `Architecture & Solution`, `Key Impact`) featuring **11 production & full-stack applications**:
   1. **AI Resume Analyzer**: AI-powered ATS evaluation SaaS with keyword gap analysis, Groq Vision OCR, and PDF report downloads.
   2. **Periscale E-Commerce Engine**: Enterprise social commerce platform & merchant sync engine.
   3. **Periscale Server CAPI & Analytics Hub**: Real-time server-side conversion signal tracking & analytics dashboard.
@@ -83,7 +83,8 @@ A high-performance, developer-first portfolio built with **React 19**, **Vite 8*
   11. **Student Management System**: Academic enterprise ERP portal with grade analytics and attendance tracking.
 
 ### 5. Live GitHub Activity & Metrics (`#activity`)
-- Real-time GitHub telemetry with contributions graph, active repository list, and language distribution metrics.
+- Interactive **52-week GitHub Contribution Dot Heatmap** (deep amber/orange palette, month & weekday labels, hover/tap daily commit readout, and auto-scrolled to latest months on mobile).
+- Real-time active repository list and primary language distribution telemetry.
 - Built-in `sessionStorage` caching mechanism for zero-latency load times and rate-limit immunity.
 
 ### 6. Research & Publications (`#research`)
