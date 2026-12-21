@@ -308,7 +308,7 @@ const GithubStats = () => {
                 </div>
                 <div className="gh-location-row">
                   <span className="gh-loc-item">
-                    <FiMapPin size={12} color="var(--syn-cyan)" />
+                    <FiMapPin size={12} color="#ff8c42" />
                     <span>Dhaka, Bangladesh</span>
                   </span>
                   <span className="gh-loc-item gh-status-pill">
@@ -344,7 +344,7 @@ const GithubStats = () => {
           {/* Key Metrics Grid (100% Authentic, High-Density, Zero Empty Gaps, Zero Stars, Zero Emojis) */}
           <div className="gh-metrics-grid">
             <div className="gh-metric-card">
-              <div className="gh-metric-icon-wrap" style={{ borderColor: 'rgba(0, 212, 245, 0.3)', color: 'var(--syn-cyan)' }}>
+              <div className="gh-metric-icon-wrap" style={{ borderColor: 'rgba(255, 107, 43, 0.32)', color: '#ff8c42' }}>
                 <FiFolder size={18} />
               </div>
               <div className="gh-metric-info">
@@ -355,7 +355,7 @@ const GithubStats = () => {
             </div>
 
             <div className="gh-metric-card">
-              <div className="gh-metric-icon-wrap" style={{ borderColor: 'rgba(0, 212, 245, 0.35)', color: 'var(--syn-cyan)' }}>
+              <div className="gh-metric-icon-wrap" style={{ borderColor: 'rgba(255, 107, 43, 0.38)', color: '#ff6b2b' }}>
                 <FiActivity size={18} />
               </div>
               <div className="gh-metric-info">
@@ -479,7 +479,7 @@ const GithubStats = () => {
           <div className="gh-languages-card">
             <div className="gh-lang-header">
               <div className="gh-lang-title-row">
-                <FiTerminal size={14} color="var(--syn-green)" />
+                <FiTerminal size={14} color="#ff8c42" />
                 <h4 className="gh-lang-title">Primary Language Telemetry</h4>
               </div>
               <span className="gh-lang-meta">Calculated across public repositories</span>
@@ -520,7 +520,7 @@ const GithubStats = () => {
           <div className="gh-recent-section">
             <div className="gh-recent-header">
               <div className="gh-recent-title-wrap">
-                <FiGitBranch size={15} color="var(--syn-purple)" />
+                <FiGitBranch size={15} color="#ff8c42" />
                 <h4 className="gh-recent-title">Active Public Codebases</h4>
               </div>
               <span className="gh-recent-badge">Synced via GitHub</span>
@@ -537,7 +537,7 @@ const GithubStats = () => {
                 >
                   <div className="gh-repo-top">
                     <div className="gh-repo-name-box">
-                      <FiFolder size={14} color="var(--syn-cyan)" />
+                      <FiFolder size={14} color="#ff8c42" />
                       <span className="gh-repo-name">{repo.name}</span>
                     </div>
                     <FiArrowUpRight size={14} className="gh-repo-arrow" />
