@@ -6835,6 +6835,11 @@ button.footer-social-card {
     padding: 0.3rem 0.75rem;
     margin-bottom: 0.85rem;
     max-width: 100%;
+    flex-wrap: wrap;
+  }
+  .hero-status-pill .status-sep,
+  .hero-status-pill .status-text-sub {
+    display: none;
   }
   .hero-path-prefix {
     margin-bottom: 0.85rem !important;

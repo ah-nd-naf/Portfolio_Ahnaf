@@ -44,9 +44,9 @@ const Hero = ({ onOpenCV }) => {
               <span className="status-ping-ring"></span>
               <span className="status-ping-dot"></span>
             </span>
-            <span className="status-text-main">Available for Work</span>
+            <span className="status-text-main">Software Engineer @ Peace Systems Ltd</span>
             <span className="status-sep">•</span>
-            <span className="status-text-sub">Full-time / Contract</span>
+            <span className="status-text-sub">Open to Collabs</span>
           </motion.div>
 
           <motion.p
