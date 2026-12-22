@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { FaJsSquare, FaPython, FaDatabase, FaReact, FaHtml5, FaNodeJs, FaServer, FaGitAlt, FaLinux, FaMobileAlt, FaLayerGroup, FaLock } from 'react-icons/fa';
-import { SiDjango, SiMongodb, SiMysql, SiExpress, SiVite, SiFramer, SiTailwindcss, SiPostgresql, SiPrisma, SiVercel, SiRender, SiJsonwebtokens, SiPostman, SiTypescript, SiSwagger, SiZod, SiFastapi, SiNextdotjs, SiClerk, SiDocker, SiRailway } from 'react-icons/si';
+import { SiDjango, SiMongodb, SiMysql, SiExpress, SiVite, SiFramer, SiTailwindcss, SiPostgresql, SiPrisma, SiVercel, SiRender, SiJsonwebtokens, SiPostman, SiTypescript, SiSwagger, SiZod, SiFastapi, SiNextdotjs, SiClerk, SiDocker, SiRailway, SiGitlab } from 'react-icons/si';
 
 const skillset = [
   {
@@ -48,6 +48,7 @@ const skillset = [
       { icon: <SiPostgresql color="#336791" size={16} />, name: 'PostgreSQL' },
       { icon: <SiPrisma color="#2D3748" size={16} />, name: 'Prisma ORM' },
       { icon: <FaGitAlt color="#f05032" size={16} />, name: 'Git & GitHub' },
+      { icon: <SiGitlab color="#FC6D26" size={16} />, name: 'GitLab' },
       { icon: <SiVite color="#646CFF" size={16} />, name: 'Vite' },
       { icon: <FaLinux color="#fcc624" size={16} />, name: 'Linux' },
       { icon: <SiDocker color="#2496ed" size={16} />, name: 'Docker' },
