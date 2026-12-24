@@ -1012,6 +1012,7 @@ const CommandPalette = ({ isOpen, setIsOpen, onOpenCV }) => {
                   <span className="skill-chip pink">OpenAI</span>
                   <span className="skill-chip pink">Docker</span>
                   <span className="skill-chip pink">Git / GitHub</span>
+                  <span className="skill-chip pink">GitLab</span>
                   <span className="skill-chip pink">Linux</span>
                   <span className="skill-chip pink">Vite</span>
                 </div>

@@ -18,7 +18,8 @@ import {
   SiTailwindcss,
   SiFigma,
   SiDjango,
-  SiFastapi
+  SiFastapi,
+  SiGitlab
 } from 'react-icons/si';
 import { 
   FaReact, 
@@ -48,6 +49,7 @@ const TECH_ICONS = {
   'GA4 Server': <FaServer size={10} className="exp-icon" />,
   'Tailwind CSS': <SiTailwindcss size={11} className="exp-icon" />,
   'Git & GitHub': <FaGitAlt size={11} className="exp-icon" />,
+  'GitLab': <SiGitlab size={11} className="exp-icon" />,
   'UI/UX & Testing': <SiFigma size={11} className="exp-icon" />,
   'Enterprise Web': <FaServer size={10} className="exp-icon" />,
   'Relational Schemas': <SiPostgresql size={11} className="exp-icon" />,
@@ -77,7 +79,8 @@ const EXPERIENCES = [
       'TypeScript',
       'PostgreSQL',
       'Tailwind CSS',
-      'Git & GitHub'
+      'Git & GitHub',
+      'GitLab'
     ]
   },
   {
