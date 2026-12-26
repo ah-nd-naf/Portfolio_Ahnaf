@@ -1,9 +1,37 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiMenu, FiX, FiTerminal, FiSearch, FiFileText, FiArrowUpRight } from 'react-icons/fi';
 
+const SECTION_IDS = ['hero', 'about', 'experience', 'projects', 'research', 'skills', 'qualification', 'contact'];
+
 const Navbar = ({ onOpenCommandPalette, onOpenCV }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
+      setScrollProgress(progress);
+
+      // Determine active section by viewport middle/top offset
+      const triggerY = scrollTop + 180;
+      let current = '';
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= triggerY) {
+          current = id === 'hero' ? '' : id;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
     <motion.nav
@@ -29,11 +57,11 @@ const Navbar = ({ onOpenCommandPalette, onOpenCV }) => {
 
       {/* Desktop Navigation */}
       <nav className="nav-links desktop-nav" aria-label="Primary navigation">
-        <a href="#about">about</a>
-        <a href="#experience">experience</a>
-        <a href="#projects">projects</a>
-        <a href="#research">research</a>
-        <a href="#contact">contact</a>
+        <a href="#about" className={activeSection === 'about' ? 'active' : ''}>about</a>
+        <a href="#experience" className={activeSection === 'experience' ? 'active' : ''}>experience</a>
+        <a href="#projects" className={activeSection === 'projects' ? 'active' : ''}>projects</a>
+        <a href="#research" className={activeSection === 'research' ? 'active' : ''}>research</a>
+        <a href="#contact" className={activeSection === 'contact' ? 'active' : ''}>contact</a>
 
         {/* Command Palette Trigger */}
         <button
@@ -103,13 +131,13 @@ const Navbar = ({ onOpenCommandPalette, onOpenCV }) => {
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
           >
-            <a href="#about" onClick={() => setIsMobileMenuOpen(false)}>about</a>
-            <a href="#experience" onClick={() => setIsMobileMenuOpen(false)}>experience</a>
-            <a href="#projects" onClick={() => setIsMobileMenuOpen(false)}>projects</a>
-            <a href="#research" onClick={() => setIsMobileMenuOpen(false)}>research</a>
-            <a href="#skills" onClick={() => setIsMobileMenuOpen(false)}>skills</a>
-            <a href="#qualification" onClick={() => setIsMobileMenuOpen(false)}>education</a>
-            <a href="#contact" onClick={() => setIsMobileMenuOpen(false)}>contact</a>
+            <a href="#about" className={activeSection === 'about' ? 'active' : ''} onClick={() => setIsMobileMenuOpen(false)}>about</a>
+            <a href="#experience" className={activeSection === 'experience' ? 'active' : ''} onClick={() => setIsMobileMenuOpen(false)}>experience</a>
+            <a href="#projects" className={activeSection === 'projects' ? 'active' : ''} onClick={() => setIsMobileMenuOpen(false)}>projects</a>
+            <a href="#research" className={activeSection === 'research' ? 'active' : ''} onClick={() => setIsMobileMenuOpen(false)}>research</a>
+            <a href="#skills" className={activeSection === 'skills' ? 'active' : ''} onClick={() => setIsMobileMenuOpen(false)}>skills</a>
+            <a href="#qualification" className={activeSection === 'qualification' ? 'active' : ''} onClick={() => setIsMobileMenuOpen(false)}>education</a>
+            <a href="#contact" className={activeSection === 'contact' ? 'active' : ''} onClick={() => setIsMobileMenuOpen(false)}>contact</a>
             
             <button 
               className="nav-cv-btn-mobile"
@@ -142,6 +170,13 @@ const Navbar = ({ onOpenCommandPalette, onOpenCV }) => {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Top Scroll Progress Line */}
+      <div
+        className="nav-scroll-progress"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+        aria-hidden="true"
+      />
     </motion.nav>
   );
 };
