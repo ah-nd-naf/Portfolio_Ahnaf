@@ -240,9 +240,15 @@ section {
 }
 
 .nav-logo .logo-name {
-  color: var(--text-main);
+  color: #ff8c42;
   font-weight: 800;
-  transition: color 0.3s ease;
+  text-shadow: 0 0 10px rgba(255, 140, 66, 0.22);
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.nav-logo:hover .logo-name {
+  color: #ffa66b;
+  text-shadow: 0 0 14px rgba(255, 140, 66, 0.42);
 }
 
 .nav-logo .logo-portfolio {
