@@ -7,17 +7,10 @@ const SECTION_IDS = ['hero', 'about', 'experience', 'projects', 'research', 'ski
 const Navbar = ({ onOpenCommandPalette, onOpenCV }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
-  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
-      setScrollProgress(progress);
-
-      // Determine active section by viewport middle/top offset
-      const triggerY = scrollTop + 180;
+      const triggerY = window.scrollY + 180;
       let current = '';
       for (const id of SECTION_IDS) {
         const el = document.getElementById(id);
@@ -170,13 +163,6 @@ const Navbar = ({ onOpenCommandPalette, onOpenCV }) => {
           </motion.div>
         )}
       </AnimatePresence>
-
-      {/* Top Scroll Progress Line */}
-      <div
-        className="nav-scroll-progress"
-        style={{ transform: `scaleX(${scrollProgress})` }}
-        aria-hidden="true"
-      />
     </motion.nav>
   );
 };
