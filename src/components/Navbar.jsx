@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiMenu, FiX, FiTerminal, FiSearch, FiFileText, FiArrowUpRight } from 'react-icons/fi';
 
-const SECTION_IDS = ['hero', 'about', 'experience', 'projects', 'research', 'skills', 'qualification', 'contact'];
+const SECTION_IDS = ['hero', 'about', 'experience', 'projects', 'activity', 'research', 'skills', 'qualification', 'contact'];
 
 const Navbar = ({ onOpenCommandPalette, onOpenCV }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -127,6 +127,7 @@ const Navbar = ({ onOpenCommandPalette, onOpenCV }) => {
             <a href="#about" className={activeSection === 'about' ? 'active' : ''} onClick={() => setIsMobileMenuOpen(false)}>about</a>
             <a href="#experience" className={activeSection === 'experience' ? 'active' : ''} onClick={() => setIsMobileMenuOpen(false)}>experience</a>
             <a href="#projects" className={activeSection === 'projects' ? 'active' : ''} onClick={() => setIsMobileMenuOpen(false)}>projects</a>
+            <a href="#activity" className={activeSection === 'activity' ? 'active' : ''} onClick={() => setIsMobileMenuOpen(false)}>activity</a>
             <a href="#research" className={activeSection === 'research' ? 'active' : ''} onClick={() => setIsMobileMenuOpen(false)}>research</a>
             <a href="#skills" className={activeSection === 'skills' ? 'active' : ''} onClick={() => setIsMobileMenuOpen(false)}>skills</a>
             <a href="#qualification" className={activeSection === 'qualification' ? 'active' : ''} onClick={() => setIsMobileMenuOpen(false)}>education</a>

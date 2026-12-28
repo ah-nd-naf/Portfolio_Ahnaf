@@ -145,9 +145,20 @@ function App() {
                   </a>
                 </li>
                 <li>
-                  <a href="#research" className="footer-nav-item">
+                  <a href="#activity" className="footer-nav-item">
                     <div className="footer-nav-content">
                       <span className="footer-nav-tag">04</span>
+                      <span className="footer-nav-name">Activity</span>
+                    </div>
+                    <span className="footer-nav-arrow-box">
+                      <FiChevronRight size={12} className="footer-nav-arrow" />
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#research" className="footer-nav-item">
+                    <div className="footer-nav-content">
+                      <span className="footer-nav-tag">05</span>
                       <span className="footer-nav-name">Research</span>
                     </div>
                     <span className="footer-nav-arrow-box">
@@ -158,7 +169,7 @@ function App() {
                 <li>
                   <a href="#skills" className="footer-nav-item">
                     <div className="footer-nav-content">
-                      <span className="footer-nav-tag">05</span>
+                      <span className="footer-nav-tag">06</span>
                       <span className="footer-nav-name">Skills</span>
                     </div>
                     <span className="footer-nav-arrow-box">
@@ -169,7 +180,7 @@ function App() {
                 <li>
                   <a href="#qualification" className="footer-nav-item">
                     <div className="footer-nav-content">
-                      <span className="footer-nav-tag">06</span>
+                      <span className="footer-nav-tag">07</span>
                       <span className="footer-nav-name">Education</span>
                     </div>
                     <span className="footer-nav-arrow-box">
@@ -180,7 +191,7 @@ function App() {
                 <li>
                   <a href="#contact" className="footer-nav-item">
                     <div className="footer-nav-content">
-                      <span className="footer-nav-tag">07</span>
+                      <span className="footer-nav-tag">08</span>
                       <span className="footer-nav-name">Contact</span>
                     </div>
                     <span className="footer-nav-arrow-box">
@@ -196,7 +207,7 @@ function App() {
                     title="View & Download Resume / CV"
                   >
                     <div className="footer-nav-content">
-                      <span className="footer-nav-tag">08</span>
+                      <span className="footer-nav-tag">09</span>
                       <span className="footer-nav-name">Resume / CV</span>
                     </div>
                     <span className="footer-nav-arrow-box">
