@@ -187,25 +187,24 @@ const About = ({ onOpenCV }) => {
                   gap: '0.75rem',
                   padding: '0.8rem 2rem',
                   fontSize: '1rem',
-                  fontWeight: 600,
+                  fontWeight: 700,
                   fontFamily: 'var(--font-mono)',
-                  color: 'var(--bg)',
-                  background: 'var(--name-grad)',
-                  backgroundSize: '200% auto',
+                  color: '#07090e',
+                  background: '#6cf702',
                   borderRadius: '50px',
                   textDecoration: 'none',
                   transition: 'all 0.3s ease',
-                  boxShadow: '0 10px 30px rgba(0, 212, 245, 0.2)'
+                  boxShadow: '0 8px 24px rgba(108, 247, 2, 0.25)'
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundPosition = 'right center';
+                  e.currentTarget.style.background = '#7eff1f';
                   e.currentTarget.style.transform = 'translateY(-2px)';
-                  e.currentTarget.style.boxShadow = '0 15px 40px rgba(199, 146, 234, 0.3)';
+                  e.currentTarget.style.boxShadow = '0 12px 30px rgba(108, 247, 2, 0.4)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundPosition = 'left center';
+                  e.currentTarget.style.background = '#6cf702';
                   e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = '0 10px 30px rgba(0, 212, 245, 0.2)';
+                  e.currentTarget.style.boxShadow = '0 8px 24px rgba(108, 247, 2, 0.25)';
                 }}
               >
                 Explore My Code <span>→</span>
