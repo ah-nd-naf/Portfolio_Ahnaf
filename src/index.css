@@ -6734,11 +6734,9 @@ button.footer-social-card {
 }
 
 .signoff-typed-text {
-  background: linear-gradient(90deg, #00d4f5 0%, #c792ea 55%, #f92aad 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #6cf702;
   font-weight: 700;
-  filter: drop-shadow(0 0 10px rgba(199, 146, 234, 0.45));
+  text-shadow: 0 0 10px rgba(108, 247, 2, 0.25);
 }
 
 .contact-terminal-cursor,

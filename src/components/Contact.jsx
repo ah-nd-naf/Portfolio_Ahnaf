@@ -145,28 +145,27 @@ const Contact = ({ onOpenContactModal }) => {
             style={{ 
               display: 'inline-flex', alignItems: 'center', gap: '10px', 
               padding: '0.9rem 2.2rem', 
-              background: 'var(--name-grad)',
-              backgroundSize: '200% auto',
+              background: '#6cf702',
               color: '#07090e', 
               borderRadius: '100px', 
               fontWeight: 700, 
               fontSize: '1rem', 
               transition: 'all 0.35s ease', 
               cursor: 'pointer',
-              boxShadow: '0 10px 30px rgba(0, 212, 245, 0.28)',
+              boxShadow: '0 8px 24px rgba(108, 247, 2, 0.25)',
               border: 'none',
               outline: 'none',
               fontFamily: 'inherit'
             }} 
             onMouseEnter={e => {
-              e.currentTarget.style.backgroundPosition = 'right center';
+              e.currentTarget.style.background = '#7eff1f';
               e.currentTarget.style.transform = 'translateY(-2px)';
-              e.currentTarget.style.boxShadow = '0 15px 35px rgba(249, 42, 173, 0.4)';
+              e.currentTarget.style.boxShadow = '0 12px 30px rgba(108, 247, 2, 0.4)';
             }} 
             onMouseLeave={e => {
-              e.currentTarget.style.backgroundPosition = 'left center';
+              e.currentTarget.style.background = '#6cf702';
               e.currentTarget.style.transform = 'none';
-              e.currentTarget.style.boxShadow = '0 10px 30px rgba(0, 212, 245, 0.28)';
+              e.currentTarget.style.boxShadow = '0 8px 24px rgba(108, 247, 2, 0.25)';
             }}
           >
             <FiMail size={18} />
@@ -220,10 +219,8 @@ const Contact = ({ onOpenContactModal }) => {
           title="Click to write direct message"
         >
           <div className="contact-terminal-inner">
-            <span className="contact-terminal-prompt">
-              <span style={{ color: '#ff4da6', fontWeight: 600 }}>ahnaf@portfolio</span>
-              <span style={{ color: '#ffffff' }}>:</span>
-              <span style={{ color: '#00f5ff' }}>~$</span>
+            <span className="contact-terminal-prompt" style={{ color: '#6cf702', fontWeight: 600 }}>
+              ahnaf@portfolio:~$
             </span>
             <span className="contact-terminal-cmd">
               <span style={{ color: 'var(--text-main)', fontWeight: 500 }}>ping</span>
