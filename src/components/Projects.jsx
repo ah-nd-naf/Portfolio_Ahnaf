@@ -754,7 +754,7 @@ const Projects = () => {
                             target="_blank" 
                             rel="noopener noreferrer" 
                             className="projects-btn projects-btn-solid"
-                            style={{ background: 'var(--name-grad)', color: '#0d1117', fontWeight: 600 }}
+                            style={{ background: 'var(--syn-cyan)', color: '#0d1117', fontWeight: 600 }}
                           >
                             <FiExternalLink size={15} /> Read on IEEE Xplore ↗
                           </a>
@@ -1010,7 +1010,7 @@ const Projects = () => {
                               rel="noopener noreferrer"
                               className="projects-btn projects-btn-solid"
                               title="Read IEEE Paper"
-                              style={{ background: 'var(--name-grad)', color: '#0d1117', fontWeight: 600 }}
+                              style={{ background: 'var(--syn-cyan)', color: '#0d1117', fontWeight: 600 }}
                             >
                               <FiExternalLink size={14} /> IEEE Paper
                             </a>

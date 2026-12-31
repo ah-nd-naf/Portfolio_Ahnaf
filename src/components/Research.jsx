@@ -288,22 +288,24 @@ const Research = () => {
                     fontSize: '0.96rem',
                     fontWeight: 700,
                     padding: '0.85rem 1.5rem',
-                    background: 'var(--name-grad)',
-                    color: '#0d1117',
+                    background: 'var(--syn-cyan)',
+                    color: '#07090e',
                     borderRadius: '10px',
                     textDecoration: 'none',
-                    boxShadow: '0 8px 25px rgba(0, 212, 245, 0.25)',
+                    boxShadow: '0 8px 24px rgba(0, 212, 245, 0.25)',
                     transition: 'all 0.3s ease',
                     width: '100%',
                     boxSizing: 'border-box'
                   }}
                   onMouseEnter={(e) => {
+                    e.currentTarget.style.background = '#33e0ff';
                     e.currentTarget.style.transform = 'translateY(-2px)';
                     e.currentTarget.style.boxShadow = '0 12px 30px rgba(0, 212, 245, 0.4)';
                   }}
                   onMouseLeave={(e) => {
+                    e.currentTarget.style.background = 'var(--syn-cyan)';
                     e.currentTarget.style.transform = 'none';
-                    e.currentTarget.style.boxShadow = '0 8px 25px rgba(0, 212, 245, 0.25)';
+                    e.currentTarget.style.boxShadow = '0 8px 24px rgba(0, 212, 245, 0.25)';
                   }}
                 >
                   <FiExternalLink size={17} /> Read on IEEE Xplore ↗
