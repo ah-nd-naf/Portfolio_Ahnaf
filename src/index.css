@@ -291,9 +291,9 @@ section {
   left: 0;
   width: 0%;
   height: 2px;
-  background: var(--syn-cyan);
+  background: #6cf702;
   transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 0 8px var(--syn-cyan);
+  box-shadow: 0 0 8px rgba(108, 247, 2, 0.65);
   border-radius: 2px;
 }
 
@@ -304,8 +304,8 @@ section {
 }
 
 .nav-links a.active:not(.nav-github) {
-  color: var(--syn-cyan);
-  text-shadow: 0 0 12px rgba(0, 212, 245, 0.35);
+  color: #6cf702;
+  text-shadow: 0 0 12px rgba(108, 247, 2, 0.35);
 }
 
 .nav-links a:not(.nav-github):hover::after,
@@ -454,7 +454,7 @@ section {
 
   .mobile-nav a:hover,
   .mobile-nav a.active {
-    color: var(--syn-cyan);
+    color: #6cf702;
   }
 
   .mobile-nav .nav-github-mobile {
