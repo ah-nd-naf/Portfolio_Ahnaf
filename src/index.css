@@ -4287,9 +4287,9 @@ button.footer-social-card {
 }
 
 .cmd-filter-chip.active {
-  background: rgba(0, 212, 245, 0.12);
-  border-color: rgba(0, 212, 245, 0.35);
-  color: var(--syn-cyan);
+  background: rgba(108, 247, 2, 0.12);
+  border-color: rgba(108, 247, 2, 0.4);
+  color: #6cf702;
   font-weight: 600;
 }
 
@@ -4330,8 +4330,8 @@ button.footer-social-card {
 }
 
 .cmd-item:hover, .cmd-item-active {
-  background: rgba(0, 212, 245, 0.08);
-  border-color: rgba(0, 212, 245, 0.25);
+  background: rgba(108, 247, 2, 0.08);
+  border-color: rgba(108, 247, 2, 0.3);
   transform: translateX(2px);
 }
 
@@ -4362,10 +4362,10 @@ button.footer-social-card {
 .cmd-item-icon-box.cat-actions { color: var(--syn-pink); }
 
 .cmd-item-active .cmd-item-icon-box {
-  background: rgba(0, 212, 245, 0.18);
-  border-color: var(--syn-cyan);
-  color: #fff;
-  box-shadow: 0 0 12px rgba(0, 212, 245, 0.35);
+  background: rgba(108, 247, 2, 0.16);
+  border-color: #6cf702;
+  color: #6cf702;
+  box-shadow: 0 0 12px rgba(108, 247, 2, 0.3);
 }
 
 .cmd-item-text {
@@ -4380,7 +4380,7 @@ button.footer-social-card {
 }
 
 .cmd-item-active .cmd-item-title {
-  color: var(--syn-cyan);
+  color: #6cf702;
 }
 
 .cmd-item-subtitle {
@@ -4422,11 +4422,11 @@ button.footer-social-card {
   align-items: center;
   gap: 3px;
   font-size: 0.72rem;
-  color: var(--syn-cyan);
-  background: rgba(0, 212, 245, 0.12);
+  color: #6cf702;
+  background: rgba(108, 247, 2, 0.12);
   padding: 2px 7px;
   border-radius: 4px;
-  border: 1px solid rgba(0, 212, 245, 0.3);
+  border: 1px solid rgba(108, 247, 2, 0.35);
 }
 
 /* Empty State */
