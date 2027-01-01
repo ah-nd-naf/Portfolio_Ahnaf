@@ -754,7 +754,7 @@ const Projects = () => {
                             target="_blank" 
                             rel="noopener noreferrer" 
                             className="projects-btn projects-btn-solid"
-                            style={{ background: 'var(--syn-cyan)', color: '#0d1117', fontWeight: 600 }}
+                            style={{ background: '#6cf702', color: '#07090e', fontWeight: 700 }}
                           >
                             <FiExternalLink size={15} /> Read on IEEE Xplore ↗
                           </a>
@@ -813,7 +813,7 @@ const Projects = () => {
                                 target="_blank" 
                                 rel="noopener noreferrer" 
                                 className="projects-btn projects-btn-solid"
-                                style={{ background: 'var(--syn-cyan)', color: '#0d1117', fontWeight: 600 }}
+                                style={{ background: '#6cf702', color: '#07090e', fontWeight: 700 }}
                               >
                                 <FaGithub size={15} /> Explore Repository ↗
                               </a>
@@ -1010,7 +1010,7 @@ const Projects = () => {
                               rel="noopener noreferrer"
                               className="projects-btn projects-btn-solid"
                               title="Read IEEE Paper"
-                              style={{ background: 'var(--syn-cyan)', color: '#0d1117', fontWeight: 600 }}
+                              style={{ background: '#6cf702', color: '#07090e', fontWeight: 700 }}
                             >
                               <FiExternalLink size={14} /> IEEE Paper
                             </a>
@@ -1074,7 +1074,7 @@ const Projects = () => {
                                 rel="noopener noreferrer"
                                 className="projects-btn projects-btn-solid"
                                 title="Explore GitHub Repository"
-                                style={{ background: 'var(--syn-cyan)', color: '#0d1117', fontWeight: 600 }}
+                                style={{ background: '#6cf702', color: '#07090e', fontWeight: 700 }}
                               >
                                 <FaGithub size={14} /> View Repo
                               </a>
